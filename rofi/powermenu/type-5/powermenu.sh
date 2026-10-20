@@ -59,6 +59,33 @@ run_rofi() {
 	echo -e "$lock\n$suspend\n$logout\n$hibernate\n$reboot\n$shutdown" | rofi_cmd
 }
 
+# Wait for the compositor to confirm the lock before allowing sleep.
+lock_before_sleep() {
+	local locked attempt
+	locked="$(hyprctl locked 2>/dev/null)" || return 1
+	[[ "$locked" == "true" ]] && return 0
+	[[ "$locked" == "false" ]] || return 1
+
+	hyprlock --grace 0 --immediate-render &
+	local locker_pid=$!
+	for ((attempt = 0; attempt < 100; attempt++)); do
+		locked="$(hyprctl locked 2>/dev/null)" || return 1
+		[[ "$locked" == "true" ]] && return 0
+		kill -0 "$locker_pid" 2>/dev/null || return 1
+		sleep 0.1
+	done
+	return 1
+}
+
+sleep_locked() {
+	if ! lock_before_sleep; then
+		printf '%s\n' 'Ruhemodus abgebrochen: Bildschirmsperre nicht bestätigt.' >&2
+		notify-send -u critical 'Ruhemodus abgebrochen' 'Die Bildschirmsperre konnte nicht bestätigt werden.'
+		return 1
+	fi
+	systemctl "$1"
+}
+
 # Execute Command
 run_cmd() {
 	selected="$(confirm_exit)"
@@ -68,11 +95,11 @@ run_cmd() {
 		elif [[ $1 == '--reboot' ]]; then
 			systemctl reboot
 		elif [[ $1 == '--hibernate' ]]; then
-			systemctl hibernate
+			sleep_locked hibernate
 		elif [[ $1 == '--suspend' ]]; then
 			mpc -q pause
 			amixer set Master mute
-			systemctl suspend
+			sleep_locked suspend
 		elif [[ $1 == '--logout' ]]; then
 			if [[ "$DESKTOP_SESSION" == 'openbox' ]]; then
 				openbox --exit

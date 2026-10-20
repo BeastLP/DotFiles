@@ -74,7 +74,7 @@ window#waybar {
 
 /* Muted/disabled state */
 #idle_inhibitor,
-#power-profiles-daemon,
+#custom-power-profile,
 #tray,
 #bluetooth,
 #network.disconnected,
@@ -88,15 +88,15 @@ window#waybar {
   color: @gold;
 }
 
-#power-profiles-daemon.performance {
+#custom-power-profile.performance {
   color: @love;
 }
 
-#power-profiles-daemon.balanced {
+#custom-power-profile.balanced {
   color: @gold;
 }
 
-#power-profiles-daemon.power-saver {
+#custom-power-profile.power-saver {
   color: @foam;
 }
 
@@ -108,7 +108,7 @@ window#waybar {
 #window,
 #custom-omarchy,
 #idle_inhibitor,
-#power-profiles-daemon,
+#custom-power-profile,
 #mpris,
 #memory,
 #cpu,

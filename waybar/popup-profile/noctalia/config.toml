@@ -1,0 +1,83 @@
+# Popup backend for Waybar. The visible bar stays in Waybar.
+[shell]
+font_family = "JetBrainsMono Nerd Font"
+corner_radius_scale = 0.5
+clipboard_enabled = false
+telemetry_enabled = false
+
+[shell.panel]
+control_center_placement = "floating"
+control_center_position = "top_right"
+floating_offset = 48
+transparency_mode = "solid"
+borders = true
+border_color = "#524f67"
+border_width = 1.0
+
+[bar.default]
+enabled = false
+reserve_space = false
+
+[dock]
+enabled = false
+
+[desktop_widgets]
+enabled = false
+
+[wallpaper]
+enabled = false
+
+[notification]
+enable_daemon = false
+
+[lockscreen]
+enabled = false
+
+[theme]
+mode = "dark"
+shell_mode = "dark"
+source = "builtin"
+builtin = "Rosé Pine"
+sync_color_scheme = false
+
+[theme.templates]
+enable_builtin_templates = false
+enable_community_templates = false
+
+[control_center]
+sidebar = "compact"
+sidebar_section = "compact"
+width = 600
+show_session_button = false
+
+[system.monitor]
+enabled = true
+
+[weather]
+enabled = true
+unit = "celsius"
+
+[location]
+auto_locate = true
+
+[audio]
+enable_sounds = false
+
+[osd.kinds]
+volume = false
+brightness = false
+wifi = false
+bluetooth = false
+power_profile = false
+caffeine = false
+nightlight = false
+dnd = false
+lock_keys = false
+keyboard_layout = false
+privacy = false
+
+[idle.behavior.lock]
+enabled = false
+
+[idle.behavior.screen-off]
+enabled = false
