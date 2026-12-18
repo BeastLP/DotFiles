@@ -1,0 +1,5 @@
+# App-Profile und Programmdaten gehören nicht in ein öffentliches Repo
+# (Cookies, Passwörter, Login-Tokens, große Binärdateien)
+BraveSoftware/
+discord/
+eduvpn/
