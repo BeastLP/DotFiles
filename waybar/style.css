@@ -24,7 +24,7 @@ window#waybar > box {
 
 /* Jedes Element ist ein runder, klickbarer Chip */
 #custom-weather,
-#clock,
+#custom-clock,
 #tray,
 #custom-power-profile,
 #idle_inhibitor,
@@ -47,7 +47,7 @@ window#waybar > box {
 }
 
 #custom-weather:hover,
-#clock:hover,
+#custom-clock:hover,
 #custom-power-profile:hover,
 #idle_inhibitor:hover,
 #backlight:hover,
@@ -66,7 +66,7 @@ window#waybar > box {
 /* Akzente */
 #memory { color: @ice-light; }
 #cpu { color: @ice; }
-#clock { color: @ice; }
+#custom-clock { color: @ice; }
 #custom-weather { color: @ice-light; }
 #window { color: @subtle; font-weight: 500; }
 #mpris { color: @ice-light; }
