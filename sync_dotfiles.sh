@@ -11,6 +11,19 @@ INDEX_FILE="$STATE_DIR/sync_state"
 BACKUP_BASE_DIR="$STATE_DIR/history"
 GLOBAL_PKGS_FILE="$DOTFILES_DIR/global_packages.txt"
 
+# Folders in ~/.config that are never offered for syncing and never backed up:
+# app profiles and program data (cookies, passwords, login tokens, caches,
+# large binaries). They don't belong in a (public) dotfiles repo.
+EXCLUDED_DIRS=(
+  BraveSoftware chromium google-chrome mozilla
+  discord vesktop Vencord Signal Slack Element
+  JetBrains Code VSCodium Electron
+  gh eduvpn Nextcloud libreoffice opencode
+  pulse dconf session
+)
+MAX_BACKUPS=5     # keep only the newest N backups in $BACKUP_BASE_DIR
+LARGE_FILE_MB=50  # refuse to push files bigger than this (GitHub hard limit: 100 MB)
+
 # ==========================================
 # Styling & UI Setup (via gum)
 # ==========================================
@@ -44,12 +57,23 @@ print_header() {
 
 print_msg() { gum style --foreground "$2" " $1"; }
 
+is_excluded() {
+  local dir="$1" ex
+  [[ "$dir" == *.bak_* ]] && return 0
+  for ex in "${EXCLUDED_DIRS[@]}"; do
+    [[ "$dir" == "$ex" ]] && return 0
+  done
+  return 1
+}
+
 get_all_dirs() {
-  local dirs=""
+  local dirs="" dir
   [ -d "$DOTFILES_DIR" ] && dirs+=$(find "$DOTFILES_DIR" -mindepth 1 -maxdepth 1 -type d ! -name ".git" -exec basename {} \;)
   dirs+=$'\n'
   [ -d "$CONFIG_DIR" ] && dirs+=$(find "$CONFIG_DIR" -mindepth 1 -maxdepth 1 -type d ! -name "dotfiles-sync" -exec basename {} \;)
-  echo "$dirs" | tr -d '\r' | sort -u | grep -v '^\s*$'
+  echo "$dirs" | tr -d '\r' | sort -u | grep -v '^\s*$' | while IFS= read -r dir; do
+    is_excluded "$dir" || echo "$dir"
+  done
 }
 
 check_dirty_repo() {
@@ -63,23 +87,45 @@ check_dirty_repo() {
 # ==========================================
 # 1. Config & Symlink Logic
 # ==========================================
+prune_backups() {
+  [ -d "$BACKUP_BASE_DIR" ] || return 0
+  local old
+  find "$BACKUP_BASE_DIR" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | sort | head -n -"$MAX_BACKUPS" |
+    while IFS= read -r old; do
+      [ -n "$old" ] && rm -rf -- "${BACKUP_BASE_DIR:?}/$old"
+    done
+}
+
+# Backs up only the given folders of ~/.config (the ones about to change).
+# cp -a keeps symlinks as symlinks, so a rollback restores them exactly.
 create_backup() {
   local TIMESTAMP=$(date +%Y%m%d_%H%M%S)
   local BACKUP_PATH="$BACKUP_BASE_DIR/$TIMESTAMP"
+  local dir
   mkdir -p "$BACKUP_PATH"
 
-  for dir in $(get_all_dirs); do
-    [ -d "$CONFIG_DIR/$dir" ] && cp -r "$CONFIG_DIR/$dir" "$BACKUP_PATH/"
+  for dir in "$@"; do
+    if [ -e "$CONFIG_DIR/$dir" ] || [ -L "$CONFIG_DIR/$dir" ]; then
+      cp -a "$CONFIG_DIR/$dir" "$BACKUP_PATH/"
+    fi
   done
+  prune_backups
   echo "$BACKUP_PATH"
 }
 
 restore_backup() {
   local BACKUP_PATH="$1"
+  shift
+  local MOVED_INTO_REPO=("$@") dir
   print_msg "[UNDO] Restoring backup..." "$COLOR_WARNING"
-  for dir in $(ls "$BACKUP_PATH"); do
-    rm -rf "$CONFIG_DIR/$dir"
-    cp -r "$BACKUP_PATH/$dir" "$CONFIG_DIR/"
+  for dir in $(ls -A "$BACKUP_PATH"); do
+    rm -rf -- "${CONFIG_DIR:?}/$dir"
+    cp -a "$BACKUP_PATH/$dir" "$CONFIG_DIR/"
+  done
+  # Folders that were moved into the repo during this run are back in
+  # ~/.config now, so drop the copy in the repo again.
+  for dir in "${MOVED_INTO_REPO[@]}"; do
+    [ -e "$BACKUP_PATH/$dir" ] && rm -rf -- "${DOTFILES_DIR:?}/$dir"
   done
   print_msg "[OK] Rollback complete." "$COLOR_SUCCESS"
 }
@@ -88,8 +134,27 @@ apply_configs() {
   local SELECTED=$(echo "$1" | tr -d '\r')
   local ALL_DIRS=$(get_all_dirs)
 
-  print_msg "Backing up current state..." "$COLOR_MUTED"
-  local BACKUP_PATH=$(create_backup)
+  # Plan first: which folders will actually change?
+  local TO_CHANGE=() MOVED_INTO_REPO=() dir
+  for dir in $ALL_DIRS; do
+    local SOURCE_DIR="$DOTFILES_DIR/$dir"
+    local TARGET_DIR="$CONFIG_DIR/$dir"
+    local LINKED=false
+    [ -L "$TARGET_DIR" ] && [ "$(readlink "$TARGET_DIR")" = "$SOURCE_DIR" ] && LINKED=true
+    if echo "$SELECTED" | grep -q "^$dir$"; then
+      [ "$LINKED" = false ] && TO_CHANGE+=("$dir")
+    else
+      [ "$LINKED" = true ] && TO_CHANGE+=("$dir")
+    fi
+  done
+
+  local BACKUP_PATH=""
+  if ((${#TO_CHANGE[@]})); then
+    print_msg "Backing up folders that will change: ${TO_CHANGE[*]}" "$COLOR_MUTED"
+    BACKUP_PATH=$(create_backup "${TO_CHANGE[@]}")
+  else
+    print_msg "[SKIP] Nothing to change, no backup needed." "$COLOR_MUTED"
+  fi
   echo ""
 
   local CHANGES_MADE=false
@@ -105,6 +170,7 @@ apply_configs() {
         print_msg "[+] Adding new folder '$dir' to Git repository..." "$COLOR_PRIMARY"
         mv "$TARGET_DIR" "$SOURCE_DIR"
         ln -s "$SOURCE_DIR" "$TARGET_DIR"
+        MOVED_INTO_REPO+=("$dir")
         CHANGES_MADE=true
       else
         print_msg "[LINK] Enabling sync for: $dir" "$COLOR_SUCCESS"
@@ -135,7 +201,7 @@ apply_configs() {
       echo "$SELECTED" | tr '\n' ',' | sed 's/,$//' >"$INDEX_FILE"
       print_msg "[OK] New config state saved." "$COLOR_SUCCESS"
     else
-      restore_backup "$BACKUP_PATH"
+      restore_backup "$BACKUP_PATH" "${MOVED_INTO_REPO[@]}"
     fi
   else
     mkdir -p "$STATE_DIR"
@@ -252,9 +318,28 @@ push_configs() {
   if gum confirm "You have uncommitted changes. Push now?"; then
     local COMMIT_MSG=$(gum input --placeholder "Commit message..." --value "Update configs & packages")
     if [ -n "$COMMIT_MSG" ]; then
+      git add -A
+
+      # Safety net: never commit huge files (GitHub rejects > 100 MB, and big
+      # files in a dotfiles repo are almost always program data by mistake).
+      local LARGE=() f
+      while IFS= read -r -d '' f; do
+        [ -f "$f" ] && [ "$(stat -c %s -- "$f")" -gt $((LARGE_FILE_MB * 1024 * 1024)) ] && LARGE+=("$f")
+      done < <(git diff --cached --name-only -z --diff-filter=AM)
+      if ((${#LARGE[@]})); then
+        git reset -q
+        print_msg "[ERR] Push aborted: files larger than ${LARGE_FILE_MB} MB:" "$COLOR_DANGER"
+        printf '     %s\n' "${LARGE[@]}"
+        print_msg "Add them to .gitignore (or remove them) and try again." "$COLOR_WARNING"
+        return
+      fi
+
       print_msg "[UP] Pushing to GitHub..." "$COLOR_INFO"
-      git add . && git commit -m "$COMMIT_MSG" && git push
-      print_msg "[OK] Pushed successfully!" "$COLOR_SUCCESS"
+      if git commit -m "$COMMIT_MSG" && git push; then
+        print_msg "[OK] Pushed successfully!" "$COLOR_SUCCESS"
+      else
+        print_msg "[ERR] Commit or push failed. Check the output above." "$COLOR_DANGER"
+      fi
     fi
   fi
 }
