@@ -1,17 +1,17 @@
 # Popup backend for Waybar. The visible bar stays in Waybar.
 [shell]
 font_family = "JetBrainsMono Nerd Font"
-corner_radius_scale = 0.5
+corner_radius_scale = 1.0
 clipboard_enabled = false
 telemetry_enabled = false
 
 [shell.panel]
 control_center_placement = "floating"
 control_center_position = "top_right"
-floating_offset = 48
-transparency_mode = "solid"
+floating_offset = 10
+transparency_mode = "glass"
 borders = true
-border_color = "#524f67"
+border_color = "#8cc8ff55"
 border_width = 1.0
 
 [bar.default]
@@ -36,7 +36,8 @@ enabled = false
 [theme]
 mode = "dark"
 shell_mode = "dark"
-source = "builtin"
+source = "custom"
+custom_palette = "eisblau"
 builtin = "Rosé Pine"
 sync_color_scheme = false
 
@@ -45,7 +46,7 @@ enable_builtin_templates = false
 enable_community_templates = false
 
 [control_center]
-sidebar = "compact"
+sidebar = "none"
 sidebar_section = "compact"
 width = 600
 show_session_button = false
@@ -58,7 +59,8 @@ enabled = true
 unit = "celsius"
 
 [location]
-auto_locate = true
+auto_locate = false
+address = "Siegen, Deutschland"
 
 [audio]
 enable_sounds = false

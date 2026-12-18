@@ -6,6 +6,12 @@ case "$tab" in
     home|network|bluetooth|audio|monitor|system|calendar|power|media|weather) ;;
     *) exit 1 ;;
 esac
+# Optional: where the popup opens (next to the clicked bar section).
+pos=${2:-top_right}
+case "$pos" in
+    top_left|top_center|top_right) ;;
+    *) pos=top_right ;;
+esac
 
 waybar_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 export NOCTALIA_CONFIG_HOME="$waybar_dir/popup-profile"
@@ -42,6 +48,10 @@ fi
 # Startup may take a moment. Open only after IPC is available.
 for ((attempt = 0; attempt < 50; attempt++)); do
     if noctalia msg wifi-status >/dev/null 2>&1; then
+        if [[ $(noctalia msg config-get shell.panel.control_center_position 2>/dev/null) != "'$pos'" ]]; then
+            noctalia msg panel-close >/dev/null 2>&1
+            noctalia msg config-set shell.panel.control_center_position "\"$pos\"" >/dev/null 2>&1
+        fi
         exec noctalia msg panel-toggle control-center "$tab" 9>&-
     fi
     kill -0 "$backend_pid" 2>/dev/null || break

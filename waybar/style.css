@@ -1,191 +1,166 @@
-@import "./rose-pine.css";
+@import "./eisblau.css";
 
 * {
   font-family: "JetBrainsMono Nerd Font";
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 600;
+  min-height: 0;
+  border: none;
 }
 
 window#waybar {
-  background-color: transparent;
-}
-
-#waybar > box {
-  background-color: @base;
-  border-radius: 6px;
-  padding: 0 6px;
-  margin: 0px 8px 3px 8px;
-  border: .5px solid @highlightHigh;
-  box-shadow: 1px 1px 3px 1px @surface;
-}
-
-/* Workspace buttons */
-
-
-#workspaces label {
-  font-size: 14px;
-}
-
-#workspaces button {
-  color: @foam;
-  padding: 0 4px;
-  margin: 0;
-}
-
-#workspaces button.active {
-  color: @gold;
-}
-
-#workspaces button.empty {
-  color: @love;
-}
-
-#workspaces button.empty.active {
-  color: @muted;
-}
-
-#workspaces button:hover {
+  background: transparent;
   color: @text;
-  background-color: transparent;
 }
 
-#workspaces button.urgent {
-  color: @love;
+/* Eine durchgehende Glas-Leiste */
+window#waybar > box {
+  background: @glass;
+  border: 1px solid @glass-border;
+  border-radius: 14px;
+  padding: 3px 6px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
 }
 
-/* Custom indicators - shared styles */
-#custom-voxtype,
-#custom-idle-indicator,
-#custom-notification-silencing-indicator,
-#custom-screenrecording-indicator {
-  color: @muted;
-  font-size: 11px;
-}
-
-#custom-voxtype.recording,
-#custom-idle-indicator.active,
-#custom-notification-silencing-indicator.active {
-  color: @love;
-}
-
-#custom-screenrecording-indicator.active {
-  color: @rose;
-}
-
-/* Muted/disabled state */
-#idle_inhibitor,
-#custom-power-profile,
+/* Jedes Element ist ein runder, klickbarer Chip */
+#custom-weather,
+#clock,
 #tray,
-#bluetooth,
-#network.disconnected,
-#pulseaudio.muted {
-  color: @muted;
-}
-
-/* Connected/active colored states */
-#idle_inhibitor.activated,
-#custom-omarchy {
-  color: @gold;
-}
-
-#custom-power-profile.performance {
-  color: @love;
-}
-
-#custom-power-profile.balanced {
-  color: @gold;
-}
-
-#custom-power-profile.power-saver {
-  color: @foam;
-}
-
-#bluetooth.connected {
-  color: @foam;
-}
-
-/* Module padding group */
-#window,
-#custom-omarchy,
-#idle_inhibitor,
 #custom-power-profile,
+#idle_inhibitor,
+#backlight,
+#battery,
+#window,
 #mpris,
 #memory,
 #cpu,
 #pulseaudio,
 #bluetooth,
 #network,
-#custom-update,
-#custom-weather,
-#custom-voxtype,
-#custom-idle-indicator,
-#custom-notification-silencing-indicator,
-#custom-screenrecording-indicator,
-#backlight,
-#battery,
-#clock,
 #disk {
-  padding: 0 8px;
-}
-
-#custom-omarchy {
-  font-size: 14px;
-  padding: 0 8px;
-}
-
-#tray {
-  padding: 0 8px;
-}
-
-/* Module colors */
-#custom-update { color: @love; }
-#window { color: @subtle; }
-#mpris { color: @foam; }
-#memory { color: @iris; }
-#cpu { color: @rose; }
-#pulseaudio { color: @love; }
-#network { color: @foam; }
-#custom-weather {
   color: @text;
-  padding-left: 14px;
+  background: transparent;
+  padding: 0 10px;
+  margin: 0 1px;
+  border-radius: 10px;
+  transition: background 150ms ease, color 150ms ease;
 }
 
-#clock {
-  color: @rose;
+#custom-weather:hover,
+#clock:hover,
+#custom-power-profile:hover,
+#idle_inhibitor:hover,
+#backlight:hover,
+#battery:hover,
+#mpris:hover,
+#memory:hover,
+#cpu:hover,
+#pulseaudio:hover,
+#bluetooth:hover,
+#network:hover,
+#disk:hover {
+  background: @chip-hover;
+  color: @ice-light;
 }
 
-#battery { color: @love; }
-#backlight { color: @subtle; }
-#disk { color: @gold; }
+/* Akzente */
+#memory { color: @ice-light; }
+#cpu { color: @ice; }
+#clock { color: @ice; }
+#custom-weather { color: @ice-light; }
+#window { color: @subtle; font-weight: 500; }
+#mpris { color: @ice-light; }
+#mpris.paused { color: @muted; }
+#tray { padding: 0 8px; }
 
+/* Zustände */
+#idle_inhibitor { color: @muted; }
+#idle_inhibitor.activated { color: @warn; }
+
+#custom-power-profile { color: @subtle; }
+#custom-power-profile.performance { color: @crit; }
+#custom-power-profile.balanced { color: @ice; }
+#custom-power-profile.power-saver { color: @good; }
+
+#battery.charging,
+#battery.plugged { color: @good; }
+#battery.warning:not(.charging) { color: @warn; }
+#battery.critical:not(.charging) {
+  color: @ink;
+  background: @crit;
+  animation: blink 1s ease-in-out infinite alternate;
+}
+
+#pulseaudio.muted { color: @muted; }
+#bluetooth.off,
+#bluetooth.disabled { color: @muted; }
+#bluetooth.connected { color: @ice; }
+#network.disconnected { color: @crit; }
+
+#tray > .needs-attention { background: @chip-hover; border-radius: 8px; }
+
+/* Workspaces: Punkte, aktiver Workspace als Pille */
+#workspaces {
+  padding: 0 4px;
+}
+
+#workspaces button {
+  color: @subtle;
+  background: transparent;
+  padding: 0 5px;
+  margin: 2px 1px;
+  border-radius: 10px;
+  min-width: 0;
+  transition: all 200ms ease;
+}
+
+#workspaces button label {
+  font-size: 13px;
+}
+
+#workspaces button.empty {
+  color: @muted;
+}
+
+/* Workspaces mit offenen Programmen */
+#workspaces button:not(.empty) {
+  color: @text;
+}
+
+#workspaces button.active {
+  color: @ice;
+  background: transparent;
+  box-shadow: none;
+}
+
+#workspaces button:hover {
+  color: @ice-light;
+  background: transparent;
+  box-shadow: none;
+}
+
+#workspaces button.active:hover {
+  color: @ice-light;
+  background: transparent;
+}
+
+#workspaces button.urgent {
+  color: @ink;
+  background: @crit;
+}
+
+/* Tooltips im gleichen Glas-Look */
 tooltip {
-  background-color: @base;
-  border: 1px solid @highlightMed;
-  border-radius: 4px;
-  padding: 4px 8px;
+  background: rgba(13, 22, 34, 0.92);
+  border: 1px solid @glass-border;
+  border-radius: 12px;
 }
 
 tooltip label {
   color: @text;
+  padding: 4px 6px;
 }
 
-#custom-screenrecording-indicator {
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-  animation-direction: alternate;
-  color: transparent;
-}
-
-#custom-screenrecording-indicator.active {
-  background-color: transparent;
-  padding: 0 8px;
-  color: #eb7087;
-  animation-name: blink-recording;
-  animation-duration: 0.5s;
-}
-
-@keyframes blink-recording {
-    to {
-        color: @bg;
-    }
+@keyframes blink {
+  to { background: transparent; color: @crit; }
 }

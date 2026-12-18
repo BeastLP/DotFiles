@@ -1,9 +1,14 @@
+// Eisblau-Design (18.12.2026). Original: ~/design-backup-2026-12-18/
 {
   "reload_style_on_change": true,
   "layer": "top",
   "position": "top",
   "mod": "dock",
-  "margin-top": 4,
+  "height": 38,
+  "margin-top": 8,
+  "margin-left": 12,
+  "margin-right": 12,
+  "spacing": 0,
   "modules-left": [
     "custom/weather",
     "clock",
@@ -26,193 +31,171 @@
     "network",
     "disk"
   ],
+
   "hyprland/workspaces": {
-    "format": "{icon}",
+    "format": "<span size='16pt'>{icon}</span>",
     "disable-scroll": true,
     "all-outputs": true,
     "cursor": true,
     "format-icons": {
-      "active": "󰮯",
-      "default": "󰊠",
-      "empty": "󱙝"
+      "active": "󰪥",
+      "default": "󰻂",
+      "empty": "󰝦"
     },
     "persistent-workspaces": {
       "*": 6
     }
   },
-  "idle_inhibitor": {
-    "format": "{icon}",
-    "tooltip-format-activated": "Wach bleiben: AN\nKlick: Ausschalten",
-    "tooltip-format-deactivated": "Wach bleiben: AUS\nKlick: Einschalten",
-    "format-icons": {
-      "activated": "󰛨",
-      "deactivated": "󰛩"
-    }
-  },
-  "tray": {
-    "icon-size": 18,
-    "spacing": 4
-  },
-  "mpris": {
-    "format": "{dynamic}",
-    "format-paused": " {status_icon} {dynamic}",
-    "format-disabled": "",
-    "interval": 5,
-    "dynamic-order": [
-      "artist",
-      "position",
-      "length"
-    ],
-    "dynamic-importance-order": [
-      "position",
-      "length",
-      "artist"
-    ],
-    "tooltip-format": "{player} ({status}):\n{artist} - {title}\nLinksklick: Medien-Popup · Rechtsklick: Weiter · Mittelklick: Zurück",
-    "on-click": "bash ~/.config/waybar/popup.sh media"
-  },
-  "memory": {
-    "format": "MEM {used:0.1f} GiB",
-    "tooltip-format": "Belegt: {percentage}%\n{used:0.1f}GB/{total:0.1f}GB\nKlick: System-Popup",
-    "on-click": "bash ~/.config/waybar/popup.sh system"
-  },
-  "cpu": {
-    "format": "CPU {usage:02}%",
-    "tooltip-format": "CPU: {usage}%\nKlick: System-Popup",
-    "on-click": "bash ~/.config/waybar/popup.sh system"
-  },
-  "pulseaudio": {
-    "format": "VOL {volume}%",
-    "format-muted": "VOL muted",
-    "tooltip-format": "Lautstärke: {volume}%\nLinksklick: Audio-Popup · Rechtsklick: Stummschalten",
-    "on-click": "bash ~/.config/waybar/popup.sh audio",
-    "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
-  },
-  "bluetooth": {
-    "format": "BT{num_connections}",
-    "format-disabled": "BT",
-    "format-off": "BT",
-    "format-connected": "BT{num_connections}",
-    "tooltip-format": "Verbundene Geräte: {num_connections}\nKlick: Bluetooth-Popup",
-    "on-click": "bash ~/.config/waybar/popup.sh bluetooth"
-  },
-  "network": {
-    "format-icons": [
-      "󰤯",
-      "󰤟",
-      "󰤢",
-      "󰤥",
-      "󰤨"
-    ],
-    "format": "NET",
-    "format-wifi": "NET {essid}",
-    "format-ethernet": "NET {ifname}",
-    "format-disconnected": "NET",
-    "tooltip-format-wifi": "{essid} ({frequency} GHz)\n⇣{bandwidthDownBytes}  ⇡{bandwidthUpBytes}\nKlick: WLAN-Popup",
-    "tooltip-format-ethernet": "ETHERNET\nKlick: Netzwerk-Popup",
-    "tooltip-format-disconnected": "Nicht verbunden\nKlick: WLAN-Popup",
-    "on-click": "bash ~/.config/waybar/popup.sh network",
-    "on-click-right": "bash ~/.config/waybar/popup.sh network"
-  },
-  "disk": {
-    "format": "DISK {percentage_used}%",
-    "tooltip-format": "ROOT: {used}/{total}\nKlick: System-Popup",
-    "unit": "GB",
-    "path": "/",
-    "interval": 30,
-    "on-click": "bash ~/.config/waybar/popup.sh system"
-  },
+
   "custom/weather": {
     "format": "{}°",
     "interval": 1800,
-    "exec": "wttrbar",
+    "exec": "wttrbar --lang de --location Siegen --nerd --date-format \"%A, %d.%m.\"",
     "return-type": "json",
-    "on-click": "bash ~/.config/waybar/popup.sh weather"
-  },
-  "battery": {
-    "format": "BAT {capacity}%",
-    "format-discharging": "BAT {capacity}%",
-    "format-charging": "BAT {capacity}%",
-    "format-plugged": "",
-    "format-icons": {
-      "charging": [
-        "󰢜",
-        "󰂆",
-        "󰂇",
-        "󰂈",
-        "󰢝",
-        "󰂉",
-        "󰢞",
-        "󰂊",
-        "󰂋",
-        "󰂅"
-      ],
-      "default": [
-        "󰁺",
-        "󰁻",
-        "󰁼",
-        "󰁽",
-        "󰁾",
-        "󰁿",
-        "󰂀",
-        "󰂁",
-        "󰂂",
-        "󰁹"
-      ]
-    },
-    "format-full": "BAT FULL",
-    "tooltip-format-discharging": "{power:>1.0f}W↓ {capacity}%\n{timeTo}\nKlick: Akku- und Energie-Popup",
-    "tooltip-format-charging": "{power:>1.0f}W↑ {capacity}%\n{timeTo}\nKlick: Akku- und Energie-Popup",
-    "interval": 5,
-    "states": {
-      "warning": 20,
-      "critical": 10
-    },
-    "on-click": "bash ~/.config/waybar/popup.sh power",
-    "on-click-right": "bash ~/.config/waybar/popup.sh power",
-    "tooltip-format": "Akku: {capacity}%\nKlick: Akku- und Energie-Popup"
-  },
-  "backlight": {
-    "device": "intel_backlight",
-    "format": "BL {percent}%",
-    "tooltip": true,
-    "tooltip-format": "Helligkeit: {percent}%\nKlick: Helligkeits-Popup · Scrollen: ±5%",
-    "format-alt": "{icon}",
-    "format-alt-click": "click-right",
-    "format-icons": [
-      "󰃜",
-      "󰃝",
-      "󰃞",
-      "󰃟",
-      "󰃠"
-    ],
-    "on-scroll-down": "brightnessctl s 5%-",
-    "on-scroll-up": "brightnessctl s +5%",
-    "on-click": "bash ~/.config/waybar/popup.sh monitor"
-  },
-  "hyprland/window": {
-    "format": "{class}",
-    "max-length": 25
+    "cursor": true,
+    "on-click": "bash ~/.config/waybar/popup.sh weather top_left"
   },
   "clock": {
-    "format": "{:%A %H:%M %p}",
+    "format": "<span size='14pt' rise='-1400'>󰥔</span>  {:%a %d.%m.  %H:%M}",
     "interval": 60,
+    "locale": "de_DE.UTF-8",
     "tooltip-format": "<span>{calendar}</span>",
     "calendar": {
       "mode": "month",
       "mode-mon-col": 2,
       "format": {
-        "month": "<span color='#f6c177'><b>{}</b></span>",
-        "weekdays": "<span color='#c4a7e7'><b>{}</b></span>",
-        "today": "<span color='#eb6f92'><b>{}</b></span>"
+        "months": "<span color='#8cc8ff'><b>{}</b></span>",
+        "weekdays": "<span color='#a9c7e6'><b>{}</b></span>",
+        "today": "<span color='#0b1622' bgcolor='#8cc8ff'><b>{}</b></span>"
       }
     },
-    "on-click": "bash ~/.config/waybar/popup.sh calendar"
+    "cursor": true,
+    "on-click": "bash ~/.config/waybar/popup.sh calendar top_left"
+  },
+  "tray": {
+    "icon-size": 16,
+    "spacing": 8
   },
   "custom/power-profile": {
     "exec": "bash ~/.config/waybar/power-profile.sh",
     "return-type": "json",
     "interval": 5,
-    "on-click": "bash ~/.config/waybar/popup.sh power"
+    "signal": 8,
+    "cursor": true,
+    "on-click": "bash ~/.config/waybar/power-profile.sh cycle && pkill -RTMIN+8 -x waybar",
+    "on-click-right": "bash ~/.config/waybar/power-profile.sh cycle-back && pkill -RTMIN+8 -x waybar"
+  },
+  "idle_inhibitor": {
+    "format": "<span size='14pt' rise='-1400'>{icon}</span>",
+    "tooltip-format-activated": "Wach bleiben: AN\nKlick: Ausschalten",
+    "tooltip-format-deactivated": "Wach bleiben: AUS\nKlick: Einschalten",
+    "format-icons": {
+      "activated": "󰅶",
+      "deactivated": "󰾪"
+    }
+  },
+  "backlight": {
+    "device": "intel_backlight",
+    "format": "<span size='14pt' rise='-1400'>{icon}</span>  {percent}%",
+    "format-icons": ["󰃞", "󰃟", "󰃝", "󰃠"],
+    "tooltip-format": "Helligkeit: {percent}%\nKlick: Helligkeits-Popup · Scrollen: ±5%",
+    "on-scroll-down": "brightnessctl s 5%-",
+    "on-scroll-up": "brightnessctl s +5%",
+    "cursor": true,
+    "on-click": "bash ~/.config/waybar/popup.sh monitor top_left"
+  },
+  "battery": {
+    "interval": 5,
+    "states": {
+      "warning": 20,
+      "critical": 10
+    },
+    "format": "<span size='14pt' rise='-1400'>{icon}</span>  {capacity}%",
+    "format-charging": "<span size='14pt' rise='-1400'>󰂄</span>  {capacity}%",
+    "format-plugged": "<span size='14pt' rise='-1400'>󰚥</span>  {capacity}%",
+    "format-full": "<span size='14pt' rise='-1400'>󰁹</span>  voll",
+    "format-icons": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
+    "tooltip-format": "Akku: {capacity}%\n{timeTo}\nKlick: Akku- und Energie-Popup",
+    "tooltip-format-discharging": "{power:>1.0f}W↓ {capacity}%\n{timeTo}\nKlick: Akku- und Energie-Popup",
+    "tooltip-format-charging": "{power:>1.0f}W↑ {capacity}%\n{timeTo}\nKlick: Akku- und Energie-Popup",
+    "cursor": true,
+    "on-click": "bash ~/.config/waybar/popup.sh power top_left",
+    "on-click-right": "bash ~/.config/waybar/popup.sh power top_left"
+  },
+  "hyprland/window": {
+    "format": "{class}",
+    "max-length": 25,
+    "separate-outputs": true
+  },
+  "mpris": {
+    "format": "<span size='14pt' rise='-1400'>󰝚</span>  {dynamic}",
+    "format-paused": "<span size='14pt' rise='-1400'>󰏤</span>  {dynamic}",
+    "format-disabled": "",
+    "interval": 5,
+    "dynamic-len": 30,
+    "dynamic-order": ["title", "artist", "position", "length"],
+    "dynamic-importance-order": ["title", "artist", "position", "length"],
+    "tooltip-format": "{player} ({status}):\n{artist} - {title}\nLinksklick: Medien-Popup · Rechtsklick: Weiter · Mittelklick: Zurück",
+    "cursor": true,
+    "on-click": "bash ~/.config/waybar/popup.sh media top_left",
+    "on-click-right": "playerctl next",
+    "on-click-middle": "playerctl previous"
+  },
+
+  "memory": {
+    "format": "MEM {percentage}%",
+    "tooltip-format": "Arbeitsspeicher: {used:0.1f} / {total:0.1f} GiB\nKlick: System-Popup",
+    "cursor": true,
+    "on-click": "bash ~/.config/waybar/popup.sh system"
+  },
+  "cpu": {
+    "format": "CPU {usage}%",
+    "tooltip-format": "CPU: {usage}%\nKlick: System-Popup",
+    "cursor": true,
+    "on-click": "bash ~/.config/waybar/popup.sh system"
+  },
+  "pulseaudio": {
+    "format": "<span size='14pt' rise='-1400'>{icon}</span>  {volume}%",
+    "format-muted": "<span size='14pt' rise='-1400'>󰝟</span>  stumm",
+    "format-icons": {
+      "headphone": "󰋋",
+      "headset": "󰋎",
+      "default": ["󰕿", "󰖀", "󰕾"]
+    },
+    "scroll-step": 5,
+    "tooltip-format": "Lautstärke: {volume}%\nLinksklick: Audio-Popup · Rechtsklick: Stummschalten · Scrollen: ±5%",
+    "cursor": true,
+    "on-click": "bash ~/.config/waybar/popup.sh audio",
+    "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+  },
+  "bluetooth": {
+    "format": "<span size='14pt' rise='-1400'>󰂯</span>",
+    "format-disabled": "<span size='14pt' rise='-1400'>󰂲</span>",
+    "format-off": "<span size='14pt' rise='-1400'>󰂲</span>",
+    "format-connected": "<span size='14pt' rise='-1400'>󰂱</span>  {num_connections}",
+    "tooltip-format": "Bluetooth: {status}\nVerbundene Geräte: {num_connections}\nKlick: Bluetooth-Popup",
+    "cursor": true,
+    "on-click": "bash ~/.config/waybar/popup.sh bluetooth"
+  },
+  "network": {
+    "format-wifi": "<span size='14pt' rise='-1400'>{icon}</span>",
+    "format-ethernet": "<span size='14pt' rise='-1400'>󰈀</span>",
+    "format-disconnected": "<span size='14pt' rise='-1400'>󰤮</span>",
+    "format-icons": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"],
+    "tooltip-format-wifi": "{essid} · {signalStrength}% ({frequency} GHz)\n⇣{bandwidthDownBytes}  ⇡{bandwidthUpBytes}\nKlick: WLAN-Popup",
+    "tooltip-format-ethernet": "Ethernet: {ifname}\n⇣{bandwidthDownBytes}  ⇡{bandwidthUpBytes}\nKlick: Netzwerk-Popup",
+    "tooltip-format-disconnected": "Nicht verbunden\nKlick: WLAN-Popup",
+    "cursor": true,
+    "on-click": "bash ~/.config/waybar/popup.sh network",
+    "on-click-right": "bash ~/.config/waybar/popup.sh network"
+  },
+  "disk": {
+    "format": "<span size='14pt' rise='-1400'>󰋊</span>  {percentage_used}%",
+    "tooltip-format": "Root: {used} / {total}\nKlick: System-Popup",
+    "unit": "GB",
+    "path": "/",
+    "interval": 30,
+    "cursor": true,
+    "on-click": "bash ~/.config/waybar/popup.sh system"
   }
 }

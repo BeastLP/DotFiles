@@ -1,0 +1,18 @@
+/* Eisblau – helles Blau auf dunklem Glas */
+@define-color glass        rgba(13, 22, 34, 0.55);
+@define-color glass-border rgba(140, 200, 255, 0.22);
+@define-color chip         rgba(140, 200, 255, 0.07);
+@define-color chip-hover   rgba(140, 200, 255, 0.20);
+
+@define-color ice          #8cc8ff;
+@define-color ice-light    #b8e1ff;
+@define-color ice-deep     #5aa9e6;
+@define-color ink          #0b1622;
+
+@define-color text         #e6f1ff;
+@define-color subtle       #a9c7e6;
+@define-color muted        #6f8aa8;
+
+@define-color warn         #ffd98c;
+@define-color crit         #ff8fa3;
+@define-color good         #8fe3c0;

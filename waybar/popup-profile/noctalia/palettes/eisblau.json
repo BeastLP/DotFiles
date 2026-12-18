@@ -1,0 +1,37 @@
+{
+  "version": 2,
+  "dark": {
+    "primary": "#8cc8ff", "on_primary": "#0b1622",
+    "secondary": "#5aa9e6", "on_secondary": "#0b1622",
+    "tertiary": "#b8e1ff", "on_tertiary": "#0b1622",
+    "error": "#ff8fa3", "on_error": "#0b1622",
+    "surface": "#0d1622", "on_surface": "#e6f1ff",
+    "surface_container": "#16263a", "on_surface_variant": "#a9c7e6",
+    "outline_variant": "#26405c",
+    "hover": "#8cc8ff", "on_hover": "#0b1622",
+    "terminal": {
+      "normal": {"black": "#16263a", "red": "#ff8fa3", "green": "#8fe3c0", "yellow": "#ffd98c", "blue": "#5aa9e6", "magenta": "#b9a8ff", "cyan": "#8cc8ff", "white": "#e6f1ff"},
+      "bright": {"black": "#26405c", "red": "#ffadbd", "green": "#aef0d3", "yellow": "#ffe6b0", "blue": "#7dbdf0", "magenta": "#cfc2ff", "cyan": "#b8e1ff", "white": "#f5faff"},
+      "foreground": "#e6f1ff", "background": "#0d1622",
+      "selection_fg": "#0b1622", "selection_bg": "#8cc8ff",
+      "cursor_text": "#0d1622", "cursor": "#e6f1ff"
+    }
+  },
+  "light": {
+    "primary": "#1f6fb2", "on_primary": "#eef6fd",
+    "secondary": "#3a86c8", "on_secondary": "#eef6fd",
+    "tertiary": "#0f4c81", "on_tertiary": "#eef6fd",
+    "error": "#c0394f", "on_error": "#eef6fd",
+    "surface": "#eef6fd", "on_surface": "#0b1622",
+    "surface_container": "#dcebf8", "on_surface_variant": "#2a4a6b",
+    "outline_variant": "#9dbbd8",
+    "hover": "#1f6fb2", "on_hover": "#eef6fd",
+    "terminal": {
+      "normal": {"black": "#0b1622", "red": "#c0394f", "green": "#2f7d5b", "yellow": "#8a6a1f", "blue": "#1f6fb2", "magenta": "#6a4fb3", "cyan": "#2a7fa8", "white": "#2a4a6b"},
+      "bright": {"black": "#2a4a6b", "red": "#d65468", "green": "#3c9a71", "yellow": "#a8832a", "blue": "#3a86c8", "magenta": "#8268c9", "cyan": "#3a9ccc", "white": "#0b1622"},
+      "foreground": "#0b1622", "background": "#eef6fd",
+      "selection_fg": "#eef6fd", "selection_bg": "#1f6fb2",
+      "cursor_text": "#eef6fd", "cursor": "#0b1622"
+    }
+  }
+}

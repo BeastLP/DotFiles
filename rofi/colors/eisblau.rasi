@@ -1,0 +1,9 @@
+/* Eisblau – passend zu Waybar und Hyprland */
+* {
+    background:     #0d1622d9;
+    background-alt: #16263aff;
+    foreground:     #e6f1ffff;
+    selected:       #8cc8ffff;
+    active:         #5aa9e6ff;
+    urgent:         #ff8fa3ff;
+}

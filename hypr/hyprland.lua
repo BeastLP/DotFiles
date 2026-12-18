@@ -139,23 +139,35 @@ hl.config({
 
 	general = {
 		gaps_in = 5,
-		gaps_out = 20,
+		gaps_out = { top = 8, right = 14, bottom = 14, left = 14 }, -- oben weniger Abstand zur schwebenden Leiste
 		border_size = 2,
-		-- Sichere 8-Zeichen rgba Hex-Codes für volle Deckkraft
-		["col.active_border"] = "rgba(ff0000ff)",
-		["col.inactive_border"] = "rgba(1a1a1aff)",
+		-- Eisblau: Verlauf am aktiven Fenster, dezent am inaktiven
+		col = {
+			active_border = { colors = { "rgba(8cc8ffee)", "rgba(5aa9e6ee)", "rgba(b8e1ffee)" }, angle = 45 },
+			inactive_border = "rgba(26405c88)",
+		},
 		resize_on_border = false,
 		allow_tearing = false,
 		layout = "dwindle",
 	},
 
 	decoration = {
-		rounding = 10,
+		rounding = 14,
 		rounding_power = 2,
 		active_opacity = 1.0,
-		inactive_opacity = 1.0,
-		shadow = { enabled = true, range = 4, render_power = 3, color = "rgba(1a1a1aff)" },
-		blur = { enabled = true, size = 3, passes = 1, vibrancy = 0.1696 },
+		inactive_opacity = 0.94,
+		shadow = { enabled = true, range = 18, render_power = 3, color = "rgba(05101c99)", offset = "0 4" },
+		blur = {
+			enabled = true,
+			size = 8,
+			passes = 3,
+			noise = 0.02,
+			contrast = 0.95,
+			brightness = 0.9,
+			vibrancy = 0.25,
+			popups = true,
+			new_optimizations = true,
+		},
 	},
 
 	animations = {
@@ -234,6 +246,12 @@ hl.window_rule({
 	float = true,
 })
 
+-- Blur hinter Leiste, Popups und Menüs (Glas-Effekt)
+hl.layer_rule({ name = "blur-waybar", match = { namespace = "^waybar$" }, blur = true, ignore_alpha = 0.1 })
+hl.layer_rule({ name = "blur-noctalia", match = { namespace = "^noctalia.*" }, blur = true, ignore_alpha = 0.1 })
+hl.layer_rule({ name = "blur-rofi", match = { namespace = "^rofi$" }, blur = true, ignore_alpha = 0.1 })
+hl.layer_rule({ name = "blur-notifications", match = { namespace = "^notifications$" }, blur = true, ignore_alpha = 0.1 })
+
 -- Umgebungsvariablen aus machine.lua mergen
 if machine.env then
 	for _, e in ipairs(machine.env) do
@@ -282,7 +300,7 @@ hl.bind(
 )
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("brave"))
-hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("vesktop"))
+hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("discord"))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind("ALT + Space", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + X", hl.dsp.exec_cmd(powerMenu))
