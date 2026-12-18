@@ -1,5 +1,8 @@
 source /usr/share/cachyos-fish-config/cachyos-config.fish
-tirith init --shell fish | source
+if status is-interactive; and type -q tirith
+    tirith init --shell fish | source
+    source "$HOME/.config/tirith/fish-multiline.fish"
+end
 # =============================================================================
 #
 # Utility functions for zoxide.
