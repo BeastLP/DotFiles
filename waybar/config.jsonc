@@ -56,9 +56,9 @@
     "on-click": "bash ~/.config/waybar/popup.sh weather top_left"
   },
   "clock": {
-    "format": "<span size='14pt' rise='-1400'>󰥔</span>  {:%a %d.%m.  %H:%M}",
+    "format": "<span size='14pt' rise='-1400'>󰥔</span>  {:L%a %d.%m.  %H:%M}",
     "interval": 60,
-    "locale": "de_DE.UTF-8",
+    "locale": "de_DE.utf8",
     "tooltip-format": "<span>{calendar}</span>",
     "calendar": {
       "mode": "month",
